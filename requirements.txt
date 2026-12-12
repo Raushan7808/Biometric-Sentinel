@@ -1,0 +1,8 @@
+uniface>=4.0.0
+opencv-python>=4.8.0
+numpy>=1.22.0
+scipy>=1.9.0
+onnxruntime>=1.16.0
+flask>=3.0.0
+flask-cors>=4.0.0
+gunicorn>=21.2.0; sys_platform != "win32"

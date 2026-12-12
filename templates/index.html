@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biometric Sentinel | Real-Time Anti-Spoofing & eKYC Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #070a10;
+      --bg-card: rgba(14, 20, 32, 0.85);
+      --border-color: rgba(0, 240, 255, 0.2);
+      --cyan: #00f0ff;
+      --green: #00ff88;
+      --red: #ff2255;
+      --amber: #ffaa00;
+      --text: #f0f4fc;
+      --text-muted: #8ea0bc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(0, 240, 255, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(255, 34, 85, 0.05) 0%, transparent 40%);
+    }
+
+    /* Top Navigation Header */
+    header {
+      background: rgba(10, 15, 26, 0.9);
+      border-bottom: 1px solid var(--border-color);
+      backdrop-filter: blur(12px);
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      font-size: 26px;
+      filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.6));
+    }
+
+    .brand-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #fff, var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-subtitle {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .header-pills {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .pill {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-green { background: rgba(0, 255, 136, 0.15); color: var(--green); border: 1px solid var(--green); }
+    .pill-cyan { background: rgba(0, 240, 255, 0.15); color: var(--cyan); border: 1px solid var(--cyan); }
+    .pill-red { background: rgba(255, 34, 85, 0.15); color: var(--red); border: 1px solid var(--red); }
+
+    /* Navigation Tabs */
+    .tabs-nav {
+      display: flex;
+      gap: 10px;
+      padding: 16px 32px 0 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(14, 20, 32, 0.6);
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      padding: 12px 20px;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      color: var(--cyan);
+      border-bottom-color: var(--cyan);
+      background: rgba(0, 240, 255, 0.05);
+    }
+
+    /* Main Container */
+    main {
+      padding: 24px 32px;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Permission Banner */
+    .permission-banner {
+      background: rgba(20, 28, 45, 0.9);
+      border: 1px solid var(--cyan);
+      border-radius: 12px;
+      padding: 18px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.15);
+    }
+
+    .permission-info h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 16px;
+      color: var(--cyan);
+      margin-bottom: 4px;
+    }
+
+    .permission-info p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .btn-action {
+      background: linear-gradient(135deg, #0d385a, #0b6088);
+      color: #fff;
+      border: 1px solid var(--cyan);
+      border-radius: 8px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 10px 22px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+    }
+
+    .btn-action:hover {
+      background: var(--cyan);
+      color: #050a12;
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.6);
+      transform: translateY(-2px);
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #661025, #881232);
+      border-color: var(--red);
+    }
+
+    .btn-danger:hover {
+      background: var(--red);
+      color: #fff;
+      box-shadow: 0 0 20px rgba(255, 34, 85, 0.6);
+    }
+
+    /* Video Feed Layout */
+    .feed-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 24px;
+    }
+
+    .video-viewport-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 20px;
+      position: relative;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .video-container {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+    }
+
+    #webcamVideo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1); /* Mirror camera feed for natural selfie view */
+    }
+
+    #overlayCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      /* Canvas is NOT mirrored so text, names, and labels are 100% human-readable left-to-right */
+    }
+
+    .hud-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+    }
+
+    /* Live Security Banner */
+    .security-status-box {
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .status-idle {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .status-real {
+      background: linear-gradient(135deg, rgba(0, 255, 136, 0.15), rgba(10, 50, 30, 0.4));
+      border: 2px solid var(--green);
+      box-shadow: 0 0 25px rgba(0, 255, 136, 0.3);
+    }
+
+    .status-spoof {
+      background: linear-gradient(135deg, rgba(255, 34, 85, 0.25), rgba(70, 10, 25, 0.5));
+      border: 2px solid var(--red);
+      animation: alert-pulse 1.5s infinite;
+      box-shadow: 0 0 35px rgba(255, 34, 85, 0.5);
+    }
+
+    @keyframes alert-pulse {
+      0% { box-shadow: 0 0 15px rgba(255, 34, 85, 0.4); }
+      50% { box-shadow: 0 0 45px rgba(255, 34, 85, 0.9); }
+      100% { box-shadow: 0 0 15px rgba(255, 34, 85, 0.4); }
+    }
+
+    .status-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-desc {
+      font-size: 13px;
+      margin-top: 6px;
+      color: #e0e8f8;
+      line-height: 1.4;
+    }
+
+    /* Diagnostics Card */
+    .telemetry-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .telemetry-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 15px;
+      color: var(--cyan);
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .metric-label {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 14px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .metric-val {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 3px;
+      margin-top: 6px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--cyan);
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+
+    /* eKYC Grid */
+    .ekyc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .ekyc-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .upload-zone {
+      border: 2px dashed rgba(0, 240, 255, 0.3);
+      border-radius: 10px;
+      padding: 30px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      background: rgba(0, 240, 255, 0.02);
+    }
+
+    .upload-zone:hover {
+      border-color: var(--cyan);
+      background: rgba(0, 240, 255, 0.06);
+    }
+
+    .preview-box {
+      margin-top: 16px;
+      border-radius: 8px;
+      overflow: hidden;
+      max-height: 240px;
+      display: flex;
+      justify-content: center;
+      background: #000;
+    }
+
+    .preview-box img {
+      max-height: 240px;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    /* Modal / Registration Input */
+    .input-box {
+      width: 100%;
+      background: rgba(10, 15, 25, 0.8);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: #fff;
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      margin-bottom: 12px;
+    }
+
+    .input-box:focus {
+      outline: none;
+      border-color: var(--cyan);
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+    }
+
+    /* Sound Switch */
+    .switch-container {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="brand">
+      <div class="brand-logo">🛡️</div>
+      <div>
+        <div class="brand-title">BIOMETRIC SENTINEL</div>
+        <div class="brand-subtitle">AI Real-Time Anti-Spoofing & eKYC Core</div>
+      </div>
+    </div>
+    <div class="header-pills">
+      <span class="pill pill-green" id="cameraStatusPill">● CAMERA: READY</span>
+      <span class="pill pill-cyan" id="adminBadgePill">ADMIN: Not configured</span>
+      <span class="pill pill-cyan">DUAL MINIFASNET</span>
+      <span class="pill pill-cyan">ARCFACE 512D</span>
+      <div class="switch-container">
+        <label><input type="checkbox" id="soundToggle" checked> 🔊 Audio Alerts</label>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="tabs-nav">
+    <button class="tab-btn active" onclick="switchTab('tab-live', this)">🎥 Real-Time Video Sentinel</button>
+    <button class="tab-btn" onclick="switchTab('tab-ekyc', this)">🪪 eKYC: ID Card vs Live Person</button>
+    <button class="tab-btn" onclick="switchTab('tab-vault', this)">🗄️ Biometric Vault</button>
+    <button class="tab-btn" onclick="switchTab('tab-admin', this)">🛡️ Admin &amp; Mail Alerts</button>
+  </nav>
+
+  <!-- Main Content -->
+  <main>
+
+    <!-- Permission Request Banner -->
+    <div class="permission-banner" id="permissionBanner">
+      <div class="permission-info">
+        <h3>📷 Camera Access Permission Required</h3>
+        <p id="permissionMsg">Chrome requires your permission to access your webcam for real-time video anti-spoofing analysis.</p>
+      </div>
+      <div>
+        <button class="btn-action" id="requestPermBtn" onclick="requestCameraAccess()">
+          ALLOW WEBCAM ACCESS
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 1: REAL-TIME VIDEO SENTINEL -->
+    <!-- ========================================================================= -->
+    <div id="tab-live" class="tab-panel active">
+      <div class="feed-grid">
+        
+        <!-- Left: Live Camera Viewport -->
+        <div class="video-viewport-card">
+          <div class="video-container">
+            <video id="webcamVideo" autoplay playsinline muted></video>
+            <canvas id="overlayCanvas"></canvas>
+          </div>
+
+          <div class="hud-controls">
+            <div style="display: flex; gap: 10px; align-items: center;">
+              <button class="btn-action" id="startStopBtn" onclick="toggleCameraStream()">
+                ▶ START LIVE SCANNER
+              </button>
+              <button class="btn-action" onclick="registerCurrentFace()">
+                👤 REGISTER PERSON
+              </button>
+            </div>
+            <div style="font-family: 'Rajdhani', sans-serif; font-size: 14px; color: var(--text-muted);">
+              FPS: <span id="fpsCount" style="color: var(--cyan); font-weight: 700;">0.0</span> | 
+              Latency: <span id="latencyCount" style="color: var(--cyan); font-weight: 700;">0ms</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Real-time Telemetry & Alert Verdict -->
+        <div>
+          <!-- Live Security Banner -->
+          <div class="security-status-box status-idle" id="liveAlertBox">
+            <div class="status-title" id="liveAlertTitle">
+              <span>🛡️</span> SYSTEM READY
+            </div>
+            <div class="status-desc" id="liveAlertDesc">
+              Click 'Start Live Scanner' to begin continuous neural anti-spoofing and face recognition.
+            </div>
+          </div>
+
+          <!-- Telemetry Breakdown -->
+          <div class="telemetry-card">
+            <div class="telemetry-title">
+              <span>📊</span> BIOMETRIC TELEMETRY
+            </div>
+
+            <div class="metric-row">
+              <span class="metric-label">Subject Identity</span>
+              <span class="metric-val" id="telemetryName" style="color: var(--cyan);">Awaiting Face</span>
+            </div>
+
+            <div class="metric-row">
+              <span class="metric-label">Roll No.</span>
+              <span class="metric-val" id="telemetryRollNo" style="color: #fff;">--</span>
+            </div>
+
+            <div class="metric-row" style="flex-direction: column; align-items: flex-start; gap: 4px;">
+              <div style="display: flex; justify-content: space-between; width: 100%;">
+                <span class="metric-label">Live Human Probability</span>
+                <span class="metric-val" id="telemetryLiveScore" style="color: var(--green);">0%</span>
+              </div>
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="telemetryLiveBar" style="background: var(--green);"></div>
+              </div>
+            </div>
+
+            <div class="metric-row" style="flex-direction: column; align-items: flex-start; gap: 4px;">
+              <div style="display: flex; justify-content: space-between; width: 100%;">
+                <span class="metric-label">Photo / Print Attack Risk</span>
+                <span class="metric-val" id="telemetryPrintScore" style="color: var(--red);">0%</span>
+              </div>
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="telemetryPrintBar" style="background: var(--red);"></div>
+              </div>
+            </div>
+
+            <div class="metric-row" style="flex-direction: column; align-items: flex-start; gap: 4px;">
+              <div style="display: flex; justify-content: space-between; width: 100%;">
+                <span class="metric-label">Screen Replay Attack Risk</span>
+                <span class="metric-val" id="telemetryScreenScore" style="color: var(--red);">0%</span>
+              </div>
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="telemetryScreenBar" style="background: var(--red);"></div>
+              </div>
+            </div>
+
+            <div class="metric-row">
+              <span class="metric-label">2D-FFT Moire Index</span>
+              <span class="metric-val" id="telemetryMoire" style="color: #fff;">0.000</span>
+            </div>
+
+            <div class="metric-row">
+              <span class="metric-label">Facial Similarity</span>
+              <span class="metric-val" id="telemetrySim" style="color: var(--cyan);">0%</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 2: eKYC CROSS-VERIFICATION -->
+    <!-- ========================================================================= -->
+    <div id="tab-ekyc" class="tab-panel">
+      <div class="ekyc-grid">
+        
+        <!-- ID Card Document Upload + Database Comparison + Save -->
+        <div class="ekyc-card">
+          <h3 style="font-family: 'Orbitron'; font-size: 16px; color: var(--cyan); margin-bottom: 12px;">
+            1. Upload ID Card (Database Match &amp; Save)
+          </h3>
+          <div class="upload-zone" onclick="document.getElementById('idCardFileInput').click()">
+            <input type="file" id="idCardFileInput" accept="image/*" style="display: none;" onchange="handleIDCardUpload(event)">
+            <div style="font-size: 36px; margin-bottom: 10px;">🪪</div>
+            <div style="font-weight: 600;">Click to Browse ID Document Image</div>
+            <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Aadhaar, PAN, Student ID, Driving License, Passport (JPG, PNG, WEBP)</div>
+          </div>
+          <div class="preview-box" id="idPreviewBox" style="display: none;">
+            <img id="idCardPreviewImg" src="" alt="ID Document Preview">
+          </div>
+          <div id="idFaceExtractionBadge" style="margin-top: 10px; display: none;">
+            <span class="pill pill-green">✅ Facial Portrait Extracted from Document</span>
+          </div>
+
+          <!-- Extracted Portrait vs Database Comparison Card -->
+          <div id="idDbMatchCard" style="display: none; margin-top: 14px; padding: 14px; border-radius: 10px; background: rgba(255,255,255,0.03); border: 1px solid rgba(0,240,255,0.25);">
+            <div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap;">
+              <div style="text-align: center;">
+                <img id="idExtractedCropImg" src="" alt="ID Portrait" style="width: 78px; height: 92px; object-fit: cover; border-radius: 8px; border: 2px solid var(--cyan);">
+                <div style="font-size: 10px; color: var(--text-muted); margin-top: 4px;">ID Portrait</div>
+              </div>
+              <div id="idDbAvatarWrap" style="text-align: center; display: none;">
+                <img id="idDbAvatarImg" src="" alt="DB Photo" style="width: 78px; height: 92px; object-fit: cover; border-radius: 8px; border: 2px solid var(--green);">
+                <div style="font-size: 10px; color: var(--text-muted); margin-top: 4px;">DB Profile</div>
+              </div>
+              <div style="flex: 1; min-width: 180px;">
+                <div id="idDbMatchStatus" style="font-weight: 700; font-size: 14px; margin-bottom: 4px;"></div>
+                <div id="idDbMatchDetails" style="font-size: 12px; color: var(--text-muted); line-height: 1.5;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Save / Update ID Info to Database -->
+          <div id="idSaveSection" style="display: none; margin-top: 14px; padding: 14px; border-radius: 10px; background: rgba(0,240,255,0.04); border: 1px solid rgba(0,240,255,0.25);">
+            <div style="font-family: 'Orbitron'; font-size: 13px; color: var(--cyan); margin-bottom: 10px;">
+              💾 Save / Update ID Information in Database
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+              <div>
+                <label style="font-size: 11px; color: var(--text-muted); display: block; margin-bottom: 4px;">Full Name *</label>
+                <input type="text" id="idSaveNameInput" class="input-box" placeholder="e.g. Raushan Ray" style="margin-bottom: 8px;">
+              </div>
+              <div>
+                <label style="font-size: 11px; color: var(--text-muted); display: block; margin-bottom: 4px;">Roll No. / Reg ID</label>
+                <input type="text" id="idSaveRollInput" class="input-box" placeholder="e.g. 1/23/SET/BCS/491" style="margin-bottom: 8px;">
+              </div>
+              <div>
+                <label style="font-size: 11px; color: var(--text-muted); display: block; margin-bottom: 4px;">ID Card Type</label>
+                <select id="idSaveTypeSelect" class="input-box" style="margin-bottom: 8px;">
+                  <option value="Student ID">Student ID</option>
+                  <option value="Aadhaar Card">Aadhaar Card</option>
+                  <option value="Employee Badge">Employee Badge</option>
+                  <option value="PAN Card">PAN Card</option>
+                  <option value="Driving License">Driving License</option>
+                  <option value="Passport">Passport</option>
+                  <option value="Other ID">Other ID</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-size: 11px; color: var(--text-muted); display: block; margin-bottom: 4px;">ID Number</label>
+                <input type="text" id="idSaveNumberInput" class="input-box" placeholder="e.g. ID-987654" style="margin-bottom: 8px;">
+              </div>
+            </div>
+            <button class="btn-action" style="width: 100%; margin-top: 4px;" onclick="saveIDCardToDatabase()">
+              💾 SAVE ID CARD &amp; INFO TO DATABASE
+            </button>
+            <div id="idSaveStatus" style="margin-top: 8px; font-size: 12px; color: var(--text-muted);"></div>
+          </div>
+        </div>
+
+        <!-- Live Capture Cross-Verification -->
+        <div class="ekyc-card">
+          <h3 style="font-family: 'Orbitron'; font-size: 16px; color: var(--cyan); margin-bottom: 12px;">
+            2. Live Camera / Selfie Verification
+          </h3>
+          <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">
+            Uses your active Live Webcam (WebRTC or Hardware Stream), or upload a selfie/photo below to cross-verify against the ID card.
+          </p>
+
+          <div class="upload-zone" style="padding: 14px; margin-bottom: 12px;" onclick="document.getElementById('ekycLiveFileInput').click()">
+            <input type="file" id="ekycLiveFileInput" accept="image/*" style="display: none;" onchange="handleEkycLiveUpload(event)">
+            <div style="font-weight: 600; font-size: 13px;">📸 Optional: Upload Comparison Selfie / Frame</div>
+            <div id="ekycLiveFileLabel" style="font-size: 11px; color: var(--text-muted); margin-top: 3px;">Leave empty to capture directly from Live Webcam</div>
+          </div>
+          <div class="preview-box" id="ekycLivePreviewBox" style="display: none; margin-bottom: 12px;">
+            <img id="ekycLivePreviewImg" src="" alt="Comparison Selfie">
+          </div>
+
+          <button class="btn-action" style="width: 100%; padding: 14px; font-size: 14px;" onclick="executeEKYCVerification()">
+            🚀 EXECUTE LIVE eKYC CROSS-VERIFICATION
+          </button>
+
+          <!-- eKYC Verdict Box -->
+          <div class="security-status-box status-idle" id="ekycAlertBox" style="margin-top: 20px;">
+            <div class="status-title" id="ekycAlertTitle">
+              <span>🔍</span> READY FOR eKYC AUDIT
+            </div>
+            <div class="status-desc" id="ekycAlertDesc">
+              Upload an ID document to compare with the database, save to database, or cross-verify against a live person.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 3: BIOMETRIC VAULT -->
+    <!-- ========================================================================= -->
+    <div id="tab-vault" class="tab-panel">
+      <div class="ekyc-grid">
+        <!-- Left: Enroll New Person with Name + Roll No. -->
+        <div class="ekyc-card">
+          <h3 style="font-family: 'Orbitron'; font-size: 16px; color: var(--cyan); margin-bottom: 14px;">
+            ➕ Enroll Person (Name + Roll No.)
+          </h3>
+          <label style="font-size: 12px; color: var(--text-muted); display: block; margin-bottom: 4px;">Full Name</label>
+          <input type="text" id="vaultNameInput" class="input-box" placeholder="e.g. Raushan Kumar" />
+
+          <label style="font-size: 12px; color: var(--text-muted); display: block; margin-bottom: 4px;">Roll No.</label>
+          <input type="text" id="vaultRollInput" class="input-box" placeholder="e.g. 101" />
+
+          <div class="upload-zone" style="padding: 20px; margin-bottom: 12px;" onclick="document.getElementById('vaultPhotoInput').click()">
+            <input type="file" id="vaultPhotoInput" accept="image/*" style="display: none;" onchange="handleVaultPhotoSelect(event)">
+            <div style="font-weight: 600;">📷 Click to Upload Face Photo (optional)</div>
+            <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Or use Live Camera snapshot button below</div>
+          </div>
+
+          <div class="preview-box" id="vaultPreviewBox" style="display: none; margin-bottom: 12px;">
+            <img id="vaultPreviewImg" src="" alt="Enrollment Preview">
+          </div>
+
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="btn-action" style="flex: 1;" onclick="enrollFromUploadedPhoto()">💾 ENROLL FROM PHOTO</button>
+            <button class="btn-action" style="flex: 1;" onclick="enrollFromLiveWebcam()">🎥 CAPTURE FROM LIVE CAM</button>
+          </div>
+          <div id="vaultEnrollStatus" style="margin-top: 10px; font-size: 13px; color: var(--text-muted);"></div>
+        </div>
+
+        <!-- Right: Enrolled Biometric Profiles -->
+        <div class="ekyc-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+            <h3 style="font-family: 'Orbitron'; font-size: 16px; color: var(--cyan);">
+              🗄️ Enrolled Biometric Profiles
+            </h3>
+            <button class="btn-action" style="padding: 6px 12px; font-size: 11px;" onclick="loadVaultUsers()">🔄 REFRESH</button>
+          </div>
+          <div id="vaultUsersList" style="max-height: 520px; overflow-y: auto;">
+            <p style="color: var(--text-muted);">Loading registered users...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 4: ADMIN & MAIL ALERTS -->
+    <!-- ========================================================================= -->
+    <div id="tab-admin" class="tab-panel">
+      <div class="ekyc-grid">
+        <!-- Left: Admin SMTP Config -->
+        <div class="ekyc-card">
+          <h3 style="font-family: 'Orbitron'; font-size: 16px; color: var(--cyan); margin-bottom: 14px;">
+            🛡️ Admin Email Configuration
+          </h3>
+          <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.5;">
+            Spoof alerts and unknown/registered detections are emailed automatically to the Admin.<br>
+            <strong>Why 535 Error happens:</strong> A normal password like <code>Name@1234...</code> NEVER works on Gmail SMTP. A real <strong>Google App Password</strong> has <strong>16 small letters only (a–z)</strong>, no <code>@</code> and no digits.
+          </p>
+          <div style="margin-bottom: 14px;">
+            <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener" class="btn-action" style="text-decoration: none; font-size: 11px; padding: 7px 14px;">
+              🔑 OPEN GOOGLE APP PASSWORDS PAGE
+            </a>
+          </div>
+
+          <label style="font-size: 12px; color: var(--text-muted); display: block; margin-bottom: 4px;">Admin Receiver Email</label>
+          <input type="email" id="adminEmailInput" class="input-box" placeholder="Enter admin email" />
+
+          <label style="font-size: 12px; color: var(--text-muted); display: block; margin-bottom: 4px;">Sender Gmail Address (must match the account whose App Password you create)</label>
+          <input type="email" id="senderEmailInput" class="input-box" placeholder="Enter sender email" />
+
+          <label style="font-size: 12px; color: var(--text-muted); display: block; margin-bottom: 4px;">Google App Password <span id="passwordSavedHint" style="color: var(--green);"></span></label>
+          <input type="password" id="smtpPasswordInput" class="input-box" placeholder="Paste 16-letter Google App Password (e.g. abcd efgh ijkl mnop)" />
+
+          <label style="font-size: 12px; color: var(--text-muted); display: block; margin-bottom: 4px;">Alert Cooldown (seconds)</label>
+          <input type="number" id="cooldownInput" class="input-box" value="15" min="3" max="300" />
+
+          <div style="display: flex; flex-direction: column; gap: 8px; margin: 10px 0 16px; font-size: 13px;">
+            <label><input type="checkbox" id="chkEmailEnabled" checked> Enable Automatic Email Alerts</label>
+            <label><input type="checkbox" id="chkRegSpoof" checked> Registered User Spoofed (Name + Roll No. + Spoof Photo + Ref Photo)</label>
+            <label><input type="checkbox" id="chkUnkSpoof" checked> Unknown Person Spoofed (Name: Unknown + Both Photos)</label>
+            <label><input type="checkbox" id="chkUnkReal" checked> Unknown Person Real Detected (Name: Unknown + Both Photos)</label>
+            <label><input type="checkbox" id="chkRegReal" checked> Registered User Real (Photo Only + Name/Roll)</label>
+          </div>
+
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="btn-action" style="flex: 1;" onclick="saveAdminConfig()">💾 SAVE ADMIN SETTINGS</button>
+            <button class="btn-action" style="flex: 1; border-color: var(--green);" onclick="sendTestEmail()">✉️ SEND TEST EMAIL</button>
+          </div>
+          <div id="adminConfigStatus" style="margin-top: 10px; font-size: 13px; color: var(--text-muted);"></div>
+        </div>
+
+        <!-- Right: Security Alert Log -->
+        <div class="ekyc-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+            <h3 style="font-family: 'Orbitron'; font-size: 16px; color: var(--cyan);">
+              📸 Captured Alerts &amp; Email Log
+            </h3>
+            <div style="display: flex; gap: 8px;">
+              <button class="btn-action" style="padding: 6px 12px; font-size: 11px;" onclick="loadAdminAlerts()">🔄 REFRESH</button>
+              <button class="btn-action btn-danger" style="padding: 6px 12px; font-size: 11px;" onclick="clearAdminAlerts()">🗑️ CLEAR</button>
+            </div>
+          </div>
+          <div id="adminAlertsList" style="max-height: 540px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;">
+            <p style="color: var(--text-muted);">No security alerts recorded yet.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Register Person Modal (Live Camera) -->
+  <div id="registerModal" style="display: none; position: fixed; inset: 0; background: rgba(4, 8, 16, 0.82); backdrop-filter: blur(6px); z-index: 300; align-items: center; justify-content: center; padding: 16px;">
+    <div class="ekyc-card" style="width: 100%; max-width: 420px; border: 1px solid var(--cyan);">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <h3 style="font-family: 'Orbitron'; font-size: 16px; color: var(--cyan);">👤 Register Live Person</h3>
+        <button onclick="closeRegisterModal()" style="background: none; border: none; color: #fff; font-size: 22px; cursor: pointer;">&times;</button>
+      </div>
+      <div class="preview-box" style="display: flex; margin-bottom: 12px; max-height: 190px;">
+        <img id="modalCaptureImg" src="" alt="Face Capture">
+      </div>
+      <label style="font-size: 12px; color: var(--text-muted); display: block; margin-bottom: 4px;">Full Name</label>
+      <input type="text" id="modalNameInput" class="input-box" placeholder="Enter full name" />
+      <label style="font-size: 12px; color: var(--text-muted); display: block; margin-bottom: 4px;">Roll No.</label>
+      <input type="text" id="modalRollInput" class="input-box" placeholder="Enter roll number (e.g. 101)" />
+      <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 8px;">
+        <button class="btn-action btn-danger" onclick="closeRegisterModal()">Cancel</button>
+        <button class="btn-action" onclick="submitModalRegistration()">✅ Save Person</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Application Core -->
+  <script>
+    // State Variables
+    let videoStream = null;
+    let isStreaming = false;
+    let audioCtx = null;
+    let isProcessing = false;
+    let idCardBase64 = null;
+    let lastFrameTime = performance.now();
+
+    const videoEl = document.getElementById('webcamVideo');
+    const canvasEl = document.getElementById('overlayCanvas');
+    const ctx = canvasEl.getContext('2d');
+
+    // Web Audio Synthesizer (Siren for Spoof, Chime for Real)
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playAlarmSiren() {
+      if (!document.getElementById('soundToggle').checked) return;
+      initAudio();
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(440, audioCtx.currentTime + 0.3);
+        gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.3);
+      } catch (e) { console.warn("Siren error:", e); }
+    }
+
+    function playSuccessChime() {
+      if (!document.getElementById('soundToggle').checked) return;
+      initAudio();
+      try {
+        [523.25, 659.25, 783.99].forEach((freq, idx) => {
+          setTimeout(() => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.25);
+          }, idx * 100);
+        });
+      } catch (e) { console.warn("Chime error:", e); }
+    }
+
+    // Tab Navigation
+    function switchTab(tabId, btnEl) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      document.getElementById(tabId).classList.add('active');
+      if (tabId === 'tab-vault') loadVaultUsers();
+      if (tabId === 'tab-admin') {
+        loadAdminConfig();
+        loadAdminAlerts();
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Camera Access & Permission Handling
+    let activeStreamMode = 'webrtc'; // 'webrtc' or 'hardware'
+
+    async function requestCameraAccess() {
+      initAudio();
+      const banner = document.getElementById('permissionBanner');
+      const msg = document.getElementById('permissionMsg');
+      const pill = document.getElementById('cameraStatusPill');
+
+      msg.innerHTML = "<strong>⏳ Requesting Camera Permission from Chrome...</strong> Please look for the pop-up notification at the top-left of your browser and click <em>'Allow'</em>.";
+
+      try {
+        // Step 1: Try optimal HD constraints first
+        try {
+          videoStream = await navigator.mediaDevices.getUserMedia({
+            video: { width: { ideal: 640 }, height: { ideal: 480 } },
+            audio: false
+          });
+        } catch (e1) {
+          console.warn("Optimal constraints failed, trying basic video constraint:", e1);
+          // Step 2: Fallback to basic universal video constraint
+          videoStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        }
+
+        // Successfully acquired browser camera stream
+        activeStreamMode = 'webrtc';
+        videoEl.style.display = 'block';
+        const hwImg = document.getElementById('hardwareStreamImg');
+        if (hwImg) hwImg.style.display = 'none';
+
+        videoEl.srcObject = videoStream;
+        banner.style.display = 'none';
+        pill.className = 'pill pill-green';
+        pill.textContent = '● CAMERA: ACTIVE (CHROME PERMITTED)';
+        isStreaming = true;
+        document.getElementById('startStopBtn').textContent = '⏹ STOP LIVE SCANNER';
+
+        videoEl.onloadedmetadata = () => {
+          canvasEl.width = videoEl.videoWidth || 640;
+          canvasEl.height = videoEl.videoHeight || 480;
+          startProcessingLoop();
+        };
+
+      } catch (err) {
+        console.error("Camera access error:", err);
+        banner.className = 'permission-banner status-spoof';
+        pill.className = 'pill pill-red';
+        pill.textContent = '● CAMERA: BLOCKED / RESTRICTED';
+
+        let helpHtml = `
+          <div style="margin-top: 8px;">
+            <div style="font-weight: 700; color: #ff2255; font-size: 15px;">❌ Chrome Camera Pop-Up Did Not Open (${err.name || 'Access Denied'})</div>
+            <div style="font-size: 13px; color: #e0e8f8; margin: 8px 0; line-height: 1.6;">
+              <strong>How to fix in Chrome in 5 seconds:</strong><br>
+              1. Look at the top address bar next to <code>${escapeHtml(window.location.origin)}</code>.<br>
+              2. Click the <strong>🎚️ Settings / Tune icon</strong> (or 📷 icon) on the left of the URL.<br>
+              3. Change <strong>Camera</strong> from <em>Block</em> to <strong>Allow</strong>, then click Retry below.${
+                ['localhost', '127.0.0.1', '::1'].includes(window.location.hostname)
+                  ? '<br>4. Or click below to switch to <strong>Direct Hardware Stream</strong> (works locally without browser permission).'
+                  : ''
+              }
+            </div>
+            <div style="display: flex; gap: 10px; margin-top: 10px;">
+              <button class="btn-action" onclick="requestCameraAccess()">🔄 RETRY CHROME POP-UP</button>${
+                ['localhost', '127.0.0.1', '::1'].includes(window.location.hostname)
+                  ? '<button class="btn-action" style="background: linear-gradient(135deg, #0d5a38, #0b8850); border-color: #00ff88;" onclick="switchToHardwareStream()">🖥️ SWITCH TO DIRECT HARDWARE STREAM (ZERO PERMISSION NEEDED)</button>'
+                  : ''
+              }
+            </div>
+          </div>
+        `;
+        msg.innerHTML = helpHtml;
+      }
+    }
+
+    function switchToHardwareStream() {
+      activeStreamMode = 'hardware';
+      if (videoStream) {
+        videoStream.getTracks().forEach(track => track.stop());
+      }
+      videoEl.srcObject = null;
+      videoEl.style.display = 'none';
+      ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
+
+      let hwImg = document.getElementById('hardwareStreamImg');
+      if (!hwImg) {
+        hwImg = document.createElement('img');
+        hwImg.id = 'hardwareStreamImg';
+        hwImg.style.width = '100%';
+        hwImg.style.height = '100%';
+        hwImg.style.objectFit = 'cover';
+        videoEl.parentNode.insertBefore(hwImg, videoEl);
+      }
+      hwImg.src = '/video_feed?' + new Date().getTime();
+      hwImg.style.display = 'block';
+
+      document.getElementById('permissionBanner').style.display = 'none';
+      const pill = document.getElementById('cameraStatusPill');
+      pill.className = 'pill pill-green';
+      pill.textContent = '● HARDWARE STREAM: RUNNING (NO PERMISSION NEEDED)';
+      document.getElementById('startStopBtn').textContent = '⏹ STOP LIVE SCANNER';
+      isStreaming = true;
+    }
+
+    function toggleCameraStream() {
+      if (isStreaming) {
+        if (videoStream) {
+          videoStream.getTracks().forEach(track => track.stop());
+        }
+        videoEl.srcObject = null;
+        isStreaming = false;
+        document.getElementById('startStopBtn').textContent = '▶ START LIVE SCANNER';
+        document.getElementById('cameraStatusPill').textContent = '● CAMERA: PAUSED';
+        ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
+      } else {
+        requestCameraAccess();
+      }
+    }
+
+    // Continuous Frame Processing Loop
+    async function startProcessingLoop() {
+      while (isStreaming) {
+        if (!isProcessing && videoEl.readyState === videoEl.HAVE_ENOUGH_DATA) {
+          await processCurrentFrame();
+        }
+        await new Promise(r => setTimeout(r, 90)); // ~11 FPS AI analysis rate (optimal CPU usage)
+      }
+    }
+
+    async function processCurrentFrame() {
+      isProcessing = true;
+      const t0 = performance.now();
+
+      try {
+        // Draw video frame to hidden canvas
+        const tempCanvas = document.createElement('canvas');
+        tempCanvas.width = videoEl.videoWidth || 640;
+        tempCanvas.height = videoEl.videoHeight || 480;
+        const tempCtx = tempCanvas.getContext('2d');
+        tempCtx.drawImage(videoEl, 0, 0);
+
+        const dataUrl = tempCanvas.toDataURL('image/jpeg', 0.75);
+
+        const res = await fetch('/api/process_frame', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ image: dataUrl })
+        });
+
+        const data = await res.json();
+        const t1 = performance.now();
+
+        // Calculate FPS & Latency
+        const latency = Math.round(t1 - t0);
+        const fps = (1000 / (t1 - lastFrameTime)).toFixed(1);
+        lastFrameTime = t1;
+        document.getElementById('fpsCount').textContent = fps;
+        document.getElementById('latencyCount').textContent = `${latency}ms`;
+
+        // Render Bounding Boxes on Overlay Canvas
+        renderOverlayDetections(data.faces || []);
+      } catch (err) {
+        console.warn("Frame processing error:", err);
+      } finally {
+        isProcessing = false;
+      }
+    }
+
+    // Sleek Cyberpunk Bounding Boxes & Badges on Canvas
+    function renderOverlayDetections(faces) {
+      ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
+
+      if (!faces || faces.length === 0) {
+        return;
+      }
+
+      faces.forEach(face => {
+        const canvasW = canvasEl.width;
+        const [raw_x1, y1, raw_x2, y2] = face.bbox;
+        // Invert X coordinates to match mirrored video feed while keeping text readable left-to-right
+        const x1 = canvasW - raw_x2;
+        const x2 = canvasW - raw_x1;
+        const w = x2 - x1;
+        const h = y2 - y1;
+        const isReal = face.is_real;
+
+        const color = isReal ? '#00ff88' : '#ff2255';
+        const cLen = Math.min(25, w / 4, h / 4);
+
+        // Thin outer box
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1;
+        ctx.strokeRect(x1, y1, w, h);
+
+        // Futuristic Corner Brackets
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        // Top Left
+        ctx.moveTo(x1, y1 + cLen); ctx.lineTo(x1, y1); ctx.lineTo(x1 + cLen, y1);
+        // Top Right
+        ctx.moveTo(x2 - cLen, y1); ctx.lineTo(x2, y1); ctx.lineTo(x2, y1 + cLen);
+        // Bottom Left
+        ctx.moveTo(x1, y2 - cLen); ctx.lineTo(x1, y2); ctx.lineTo(x1 + cLen, y2);
+        // Bottom Right
+        ctx.moveTo(x2 - cLen, y2); ctx.lineTo(x2, y2); ctx.lineTo(x2, y2 - cLen);
+        ctx.stroke();
+
+        // Pill Badge
+        const rollTag = face.roll_no ? ` [Roll: ${face.roll_no}]` : '';
+        let title;
+        if (isReal) {
+          title = face.is_known ? `REAL: ${face.name}${rollTag}` : 'REAL PERSON (Unknown)';
+        } else {
+          const whoSpoofed = face.is_known ? `${face.name}${rollTag}` : 'Unknown';
+          title = `! SPOOF (${whoSpoofed})`;
+        }
+
+        ctx.font = 'bold 14px Orbitron, sans-serif';
+        const textWidth = ctx.measureText(title).width;
+
+        ctx.fillStyle = isReal ? 'rgba(0, 255, 136, 0.85)' : 'rgba(255, 34, 85, 0.9)';
+        ctx.fillRect(x1, Math.max(10, y1 - 28), textWidth + 16, 24);
+        ctx.fillStyle = '#050a12';
+        ctx.fillText(title, x1 + 8, Math.max(26, y1 - 12));
+
+        // Update Telemetry Panel with primary face
+        updateTelemetryPanel(face);
+      });
+    }
+
+    function updateTelemetryPanel(face) {
+      const liveBox = document.getElementById('liveAlertBox');
+      const liveTitle = document.getElementById('liveAlertTitle');
+      const liveDesc = document.getElementById('liveAlertDesc');
+
+      const livePct = Math.round(face.real_score * 100);
+      const printPct = Math.round((face.details?.p_print || 0) * 100);
+      const screenPct = Math.round((face.details?.p_screen || 0) * 100);
+      const rollDisplay = face.is_known && face.roll_no ? face.roll_no : '--';
+
+      document.getElementById('telemetryName').textContent = face.is_known ? face.name : 'Unknown';
+      document.getElementById('telemetryRollNo').textContent = rollDisplay;
+      document.getElementById('telemetryLiveScore').textContent = `${livePct}%`;
+      document.getElementById('telemetryLiveBar').style.width = `${livePct}%`;
+
+      document.getElementById('telemetryPrintScore').textContent = `${printPct}%`;
+      document.getElementById('telemetryPrintBar').style.width = `${printPct}%`;
+
+      document.getElementById('telemetryScreenScore').textContent = `${screenPct}%`;
+      document.getElementById('telemetryScreenBar').style.width = `${screenPct}%`;
+
+      document.getElementById('telemetryMoire').textContent = (face.details?.moire_ratio || 0).toFixed(3);
+      document.getElementById('telemetrySim').textContent = `${face.similarity_percent || 0}%`;
+
+      if (face.is_real) {
+        liveBox.className = 'security-status-box status-real';
+        const idLabel = face.is_known ? `${face.name}${face.roll_no ? ` (Roll: ${face.roll_no})` : ''}` : 'Unknown Person';
+        liveTitle.innerHTML = `<span>✅</span> GENUINE LIVE HUMAN: ${escapeHtml(idLabel)}`;
+        liveDesc.textContent = `Liveness verified at ${livePct}%. ${face.is_known ? 'Registered user verified.' : 'Unknown person alert archived & emailed.'}`;
+      } else {
+        liveBox.className = 'security-status-box status-spoof';
+        const spoofTarget = face.is_known ? `${face.name}${face.roll_no ? ` (Roll: ${face.roll_no})` : ''}` : 'Unknown';
+        liveTitle.innerHTML = `<span>🚨</span> SPOOF ON ${escapeHtml(spoofTarget)}: ${escapeHtml(face.spoof_type)}`;
+        liveDesc.textContent = `Confidence: ${Math.round(face.confidence * 100)}%. ACCESS DENIED & Admin Alert Sent!`;
+        playAlarmSiren();
+      }
+    }
+
+    // Modal-based Registration of Live Face (Name + Roll No.)
+    let modalCaptureBase64 = null;
+    let vaultPhotoBase64 = null;
+
+    function captureWebcamDataUrl() {
+      const tempCanvas = document.createElement('canvas');
+      tempCanvas.width = videoEl.videoWidth || 640;
+      tempCanvas.height = videoEl.videoHeight || 480;
+      tempCanvas.getContext('2d').drawImage(videoEl, 0, 0);
+      return tempCanvas.toDataURL('image/jpeg', 0.9);
+    }
+
+    function registerCurrentFace() {
+      if (!isStreaming || activeStreamMode !== 'webrtc') {
+        alert("Please start the browser webcam first to capture a face.");
+        return;
+      }
+      modalCaptureBase64 = captureWebcamDataUrl();
+      document.getElementById('modalCaptureImg').src = modalCaptureBase64;
+      document.getElementById('modalNameInput').value = '';
+      document.getElementById('modalRollInput').value = '';
+      document.getElementById('registerModal').style.display = 'flex';
+      setTimeout(() => document.getElementById('modalNameInput').focus(), 50);
+    }
+
+    function closeRegisterModal() {
+      document.getElementById('registerModal').style.display = 'none';
+      modalCaptureBase64 = null;
+    }
+
+    async function submitModalRegistration() {
+      const name = document.getElementById('modalNameInput').value.trim();
+      const roll_no = document.getElementById('modalRollInput').value.trim();
+      if (!name || !modalCaptureBase64) {
+        alert("Please enter a Name.");
+        return;
+      }
+      const res = await fetch('/api/register_face', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, roll_no, image: modalCaptureBase64 })
+      });
+      const data = await res.json();
+      if (data.status === 'success') {
+        closeRegisterModal();
+        alert(`✅ Registered '${name}'${roll_no ? ` (Roll: ${roll_no})` : ''}!`);
+        playSuccessChime();
+      } else {
+        alert(`❌ Registration Failed: ${data.message}`);
+        playAlarmSiren();
+      }
+    }
+
+    let ekycLiveUploadBase64 = null;
+
+    // ID Card File Upload Handler (Extract Portrait + Compare Against Database + Enable Save)
+    function handleIDCardUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = async (event) => {
+        idCardBase64 = event.target.result;
+        document.getElementById('idCardPreviewImg').src = idCardBase64;
+        document.getElementById('idPreviewBox').style.display = 'flex';
+        document.getElementById('idFaceExtractionBadge').style.display = 'none';
+        document.getElementById('idDbMatchCard').style.display = 'none';
+        document.getElementById('idSaveSection').style.display = 'none';
+        document.getElementById('idSaveStatus').textContent = '';
+
+        try {
+          const res = await fetch('/api/extract_id_face', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ image: idCardBase64 })
+          });
+          const data = await res.json();
+          if (data.status === 'success') {
+            document.getElementById('idFaceExtractionBadge').style.display = 'block';
+            document.getElementById('idSaveSection').style.display = 'block';
+
+            const matchCard = document.getElementById('idDbMatchCard');
+            const cropImg = document.getElementById('idExtractedCropImg');
+            const avatarWrap = document.getElementById('idDbAvatarWrap');
+            const avatarImg = document.getElementById('idDbAvatarImg');
+            const statusEl = document.getElementById('idDbMatchStatus');
+            const detailsEl = document.getElementById('idDbMatchDetails');
+
+            if (data.face_crop) {
+              cropImg.src = data.face_crop;
+            }
+            matchCard.style.display = 'block';
+
+            const dbm = data.db_match || {};
+            if (dbm.is_known) {
+              avatarWrap.style.display = dbm.avatar_url ? 'block' : 'none';
+              if (dbm.avatar_url) avatarImg.src = dbm.avatar_url + '?t=' + Date.now();
+              statusEl.innerHTML = `<span style="color: var(--green);">✅ MATCHED IN DATABASE: ${escapeHtml(dbm.name)}</span>`;
+              const idMeta = (dbm.id_type || dbm.id_number)
+                ? `<br>Saved ID: <strong>${escapeHtml(dbm.id_type || 'ID')}</strong> ${escapeHtml(dbm.id_number || '')}`
+                : '';
+              detailsEl.innerHTML = `Similarity: <strong>${dbm.similarity_percent}%</strong> | Roll No: <strong>${escapeHtml(dbm.roll_no || 'Not Set')}</strong>${idMeta}`;
+              document.getElementById('idSaveNameInput').value = dbm.name || '';
+              document.getElementById('idSaveRollInput').value = dbm.roll_no || '';
+              if (dbm.id_type) document.getElementById('idSaveTypeSelect').value = dbm.id_type;
+              if (dbm.id_number) document.getElementById('idSaveNumberInput').value = dbm.id_number;
+              playSuccessChime();
+            } else {
+              avatarWrap.style.display = 'none';
+              statusEl.innerHTML = `<span style="color: var(--amber);">⚠️ NOT FOUND IN DATABASE (New Person)</span>`;
+              detailsEl.innerHTML = `Closest Similarity: <strong>${dbm.similarity_percent || 0}%</strong>. Enter Name &amp; Roll No. below to save this ID card to the database.`;
+              document.getElementById('idSaveNameInput').value = '';
+              document.getElementById('idSaveRollInput').value = '';
+              document.getElementById('idSaveNumberInput').value = '';
+            }
+          } else {
+            alert("⚠️ Warning: No clear face detected in ID Document! Please upload a clearer image.");
+          }
+        } catch (err) {
+          console.error('ID extraction error:', err);
+          alert("⚠️ Error analyzing ID card image.");
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function saveIDCardToDatabase() {
+      const statusEl = document.getElementById('idSaveStatus');
+      if (!idCardBase64) {
+        statusEl.textContent = '⚠️ Please upload an ID card image first.';
+        return;
+      }
+      const name = document.getElementById('idSaveNameInput').value.trim();
+      const roll_no = document.getElementById('idSaveRollInput').value.trim();
+      const id_type = document.getElementById('idSaveTypeSelect').value;
+      const id_number = document.getElementById('idSaveNumberInput').value.trim();
+      if (!name) {
+        statusEl.textContent = '⚠️ Please enter Full Name before saving.';
+        return;
+      }
+
+      statusEl.textContent = '⏳ Saving ID portrait, embedding, and metadata to database...';
+      try {
+        const res = await fetch('/api/save_id_to_db', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ image: idCardBase64, name, roll_no, id_type, id_number })
+        });
+        const data = await res.json();
+        if (data.status === 'success') {
+          statusEl.innerHTML = `<span style="color: var(--green);">✅ ${escapeHtml(data.message)} (Samples: ${data.samples})</span>`;
+          playSuccessChime();
+          loadVaultUsers();
+        } else {
+          statusEl.innerHTML = `<span style="color: var(--red);">❌ ${escapeHtml(data.message || 'Save failed')}</span>`;
+        }
+      } catch (err) {
+        statusEl.innerHTML = `<span style="color: var(--red);">❌ Network error saving ID card.</span>`;
+      }
+    }
+
+    function handleEkycLiveUpload(e) {
+      const file = e.target.files[0];
+      if (!file) {
+        ekycLiveUploadBase64 = null;
+        document.getElementById('ekycLivePreviewBox').style.display = 'none';
+        document.getElementById('ekycLiveFileLabel').textContent = 'Leave empty to capture directly from Live Webcam';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        ekycLiveUploadBase64 = ev.target.result;
+        document.getElementById('ekycLivePreviewImg').src = ekycLiveUploadBase64;
+        document.getElementById('ekycLivePreviewBox').style.display = 'flex';
+        document.getElementById('ekycLiveFileLabel').textContent = `Selected: ${file.name}`;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Execute Live eKYC Cross-Verification
+    async function executeEKYCVerification() {
+      if (!idCardBase64) {
+        alert("⚠️ Please upload an ID Document first!");
+        return;
+      }
+
+      let liveFrameBase64 = ekycLiveUploadBase64;
+      let useHardwareCamera = false;
+
+      if (!liveFrameBase64) {
+        if (isStreaming && activeStreamMode === 'webrtc' && videoEl.videoWidth > 0) {
+          const tempCanvas = document.createElement('canvas');
+          tempCanvas.width = videoEl.videoWidth || 640;
+          tempCanvas.height = videoEl.videoHeight || 480;
+          tempCanvas.getContext('2d').drawImage(videoEl, 0, 0);
+          liveFrameBase64 = tempCanvas.toDataURL('image/jpeg', 0.85);
+        } else if (['localhost', '127.0.0.1', '::1'].includes(window.location.hostname)) {
+          // Local hardware stream or camera not opened in WebRTC -> ask backend to capture live hardware camera frame
+          useHardwareCamera = true;
+        } else {
+          alert("⚠️ Please start your browser webcam on the Live tab OR upload a comparison selfie photo.");
+          return;
+        }
+      }
+
+      const res = await fetch('/api/verify_ekyc', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id_image: idCardBase64,
+          live_image: liveFrameBase64,
+          use_hardware_camera: useHardwareCamera
+        })
+      });
+
+      const data = await res.json();
+      const alertBox = document.getElementById('ekycAlertBox');
+      const title = document.getElementById('ekycAlertTitle');
+      const desc = document.getElementById('ekycAlertDesc');
+
+      if (data.status === 'error') {
+        alertBox.className = 'security-status-box status-idle';
+        title.innerHTML = '<span>⚠️</span> CAMERA / INPUT NEEDED';
+        desc.textContent = data.message || 'Start webcam or upload a comparison photo.';
+        return;
+      }
+
+      if (data.verdict === 'VERIFIED_MATCH') {
+        alertBox.className = 'security-status-box status-real';
+        title.innerHTML = '<span>✅</span> ACCESS GRANTED: IDENTITY VERIFIED';
+        desc.innerHTML = `<strong>Match:</strong> ${data.match_percentage}% | <strong>Live Score:</strong> ${Math.round(data.real_score * 100)}%<br>${escapeHtml(data.message)}`;
+        playSuccessChime();
+      } else if (data.verdict === 'SPOOF_ATTACK') {
+        alertBox.className = 'security-status-box status-spoof';
+        title.innerHTML = '<span>🚨</span> SECURITY ALERT: PRESENTATION ATTACK DETECTED';
+        desc.innerHTML = `<strong>Attack Vector:</strong> ${escapeHtml(data.spoof_type)} (${Math.round(data.spoof_confidence * 100)}%)<br>${escapeHtml(data.message)}`;
+        playAlarmSiren();
+      } else if (data.verdict === 'BIOMETRIC_MISMATCH') {
+        alertBox.className = 'security-status-box status-spoof';
+        title.innerHTML = '<span>⚠️</span> FRAUD WARNING: IDENTITY MISMATCH';
+        desc.innerHTML = `<strong>Match:</strong> ${data.match_percentage}% &lt; 42% threshold.<br>${escapeHtml(data.message)}`;
+        playAlarmSiren();
+      } else {
+        alertBox.className = 'security-status-box status-idle';
+        title.innerHTML = '<span>⚠️</span> VERIFICATION INCOMPLETE';
+        desc.textContent = data.message;
+      }
+    }
+
+    // Vault Photo Upload & Enrollment
+    function handleVaultPhotoSelect(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        vaultPhotoBase64 = ev.target.result;
+        document.getElementById('vaultPreviewImg').src = vaultPhotoBase64;
+        document.getElementById('vaultPreviewBox').style.display = 'flex';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function enrollFromUploadedPhoto() {
+      const name = document.getElementById('vaultNameInput').value.trim();
+      const roll_no = document.getElementById('vaultRollInput').value.trim();
+      const statusEl = document.getElementById('vaultEnrollStatus');
+      if (!name) {
+        statusEl.textContent = '⚠️ Please enter Full Name.';
+        return;
+      }
+      if (!vaultPhotoBase64) {
+        statusEl.textContent = '⚠️ Please upload a photo first.';
+        return;
+      }
+      statusEl.textContent = '⏳ Enrolling...';
+      const res = await fetch('/api/register_face', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, roll_no, image: vaultPhotoBase64, skip_liveness: true })
+      });
+      const data = await res.json();
+      if (data.status === 'success') {
+        statusEl.textContent = `✅ Enrolled '${name}' (Roll: ${roll_no || '-'})!`;
+        playSuccessChime();
+        loadVaultUsers();
+      } else {
+        statusEl.textContent = `❌ ${data.message}`;
+      }
+    }
+
+    async function enrollFromLiveWebcam() {
+      const name = document.getElementById('vaultNameInput').value.trim();
+      const roll_no = document.getElementById('vaultRollInput').value.trim();
+      const statusEl = document.getElementById('vaultEnrollStatus');
+      if (!name) {
+        statusEl.textContent = '⚠️ Please enter Full Name.';
+        return;
+      }
+      if (!isStreaming || activeStreamMode !== 'webrtc') {
+        statusEl.textContent = '⚠️ Start browser webcam on Live tab first.';
+        return;
+      }
+      const imgData = captureWebcamDataUrl();
+      statusEl.textContent = '⏳ Verifying liveness & enrolling...';
+      const res = await fetch('/api/register_face', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, roll_no, image: imgData })
+      });
+      const data = await res.json();
+      if (data.status === 'success') {
+        statusEl.textContent = `✅ Enrolled '${name}' (Roll: ${roll_no || '-'}) from Live Cam!`;
+        playSuccessChime();
+        loadVaultUsers();
+      } else {
+        statusEl.textContent = `❌ ${data.message}`;
+        playAlarmSiren();
+      }
+    }
+
+    // Vault Users Directory Loader
+    async function loadVaultUsers() {
+      const container = document.getElementById('vaultUsersList');
+      try {
+        const res = await fetch('/api/list_users');
+        const data = await res.json();
+        if (!data.users || data.users.length === 0) {
+          container.innerHTML = '<p style="color: var(--text-muted);">No enrolled biometric profiles found in database.</p>';
+          return;
+        }
+
+        container.innerHTML = '';
+        const listDiv = document.createElement('div');
+        listDiv.style.cssText = 'display: flex; flex-direction: column; gap: 10px;';
+
+        data.users.forEach(u => {
+          const row = document.createElement('div');
+          row.style.cssText = 'display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; background: rgba(255,255,255,0.03); border-radius: 8px; border: 1px solid rgba(255,255,255,0.08); flex-wrap: wrap;';
+
+          row.innerHTML = `
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <img src="${u.avatar_url}" alt="${escapeHtml(u.name)}" style="width: 48px; height: 48px; border-radius: 8px; object-fit: cover; border: 1px solid rgba(0,240,255,0.35);" onerror="this.style.display='none'">
+              <div>
+                <strong>👤 ${escapeHtml(u.name)}</strong>
+                <div style="font-size: 12px; color: var(--cyan);">Roll No: ${u.roll_no ? escapeHtml(u.roll_no) : 'Not Set'}${u.id_type || u.id_number ? ` | ${escapeHtml(u.id_type || 'ID')}: ${escapeHtml(u.id_number || '-')}` : ''}</div>
+                <div style="font-size: 11px; color: var(--text-muted);">${u.samples} Vector(s) | ArcFace 512D</div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <input type="text" class="input-box roll-edit-input" value="${escapeHtml(u.roll_no || '')}" placeholder="Roll No." style="width: 110px; margin-bottom: 0; padding: 6px 8px; font-size: 12px;">
+              <button class="btn-action btn-save-roll" style="padding: 6px 10px; font-size: 11px;">Save Roll</button>
+              <button class="btn-action btn-danger btn-del-user" style="padding: 6px 10px; font-size: 11px;">Delete</button>
+            </div>
+          `;
+
+          row.querySelector('.btn-save-roll').addEventListener('click', async () => {
+            const newRoll = row.querySelector('.roll-edit-input').value.trim();
+            const r = await fetch('/api/update_user', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ name: u.name, roll_no: newRoll })
+            });
+            const upd = await r.json();
+            if (upd.status === 'success') {
+              playSuccessChime();
+              loadVaultUsers();
+            } else {
+              alert(upd.message || 'Update failed');
+            }
+          });
+
+          row.querySelector('.btn-del-user').addEventListener('click', () => deleteVaultUser(u.name));
+          listDiv.appendChild(row);
+        });
+
+        container.appendChild(listDiv);
+      } catch (e) {
+        container.innerHTML = '<p style="color: var(--red);">Error loading users.</p>';
+      }
+    }
+
+    async function deleteVaultUser(name) {
+      if (!confirm(`Are you sure you want to delete '${name}'?`)) return;
+      await fetch('/api/delete_user', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name })
+      });
+      loadVaultUsers();
+    }
+
+    // ---------------- Admin & Mail Alerts ----------------
+    async function loadAdminConfig() {
+      try {
+        const res = await fetch('/api/admin/config');
+        const data = await res.json();
+        if (data.status !== 'success') return;
+        const c = data.config;
+        document.getElementById('adminEmailInput').value = c.admin_email || '';
+        document.getElementById('senderEmailInput').value = c.sender_email || c.admin_email || '';
+        document.getElementById('cooldownInput').value = c.cooldown_seconds || 15;
+        document.getElementById('chkEmailEnabled').checked = !!c.email_enabled;
+        document.getElementById('chkRegSpoof').checked = !!c.notify_registered_spoof;
+        document.getElementById('chkUnkSpoof').checked = !!c.notify_unknown_spoof;
+        document.getElementById('chkUnkReal').checked = !!c.notify_unknown_real;
+        document.getElementById('chkRegReal').checked = !!c.notify_registered_real_photo;
+        document.getElementById('passwordSavedHint').textContent = c.has_password ? '(Saved ✓)' : '(Required for Gmail)';
+        document.getElementById('adminBadgePill').textContent = `ADMIN: ${c.admin_email}`;
+      } catch (e) {
+        console.warn('loadAdminConfig error', e);
+      }
+    }
+
+    async function saveAdminConfig() {
+      const statusEl = document.getElementById('adminConfigStatus');
+      const payload = {
+        admin_email: document.getElementById('adminEmailInput').value.trim(),
+        sender_email: document.getElementById('senderEmailInput').value.trim(),
+        cooldown_seconds: Number(document.getElementById('cooldownInput').value || 15),
+        email_enabled: document.getElementById('chkEmailEnabled').checked,
+        notify_registered_spoof: document.getElementById('chkRegSpoof').checked,
+        notify_unknown_spoof: document.getElementById('chkUnkSpoof').checked,
+        notify_unknown_real: document.getElementById('chkUnkReal').checked,
+        notify_registered_real_photo: document.getElementById('chkRegReal').checked,
+      };
+      const pwd = document.getElementById('smtpPasswordInput').value.trim();
+      if (pwd) payload.smtp_app_password = pwd;
+
+      const res = await fetch('/api/admin/config', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (data.status === 'success') {
+        document.getElementById('smtpPasswordInput').value = '';
+        statusEl.textContent = '✅ Admin settings saved!';
+        playSuccessChime();
+        loadAdminConfig();
+      } else {
+        statusEl.textContent = '❌ Failed to save settings.';
+      }
+    }
+
+    async function sendTestEmail() {
+      const statusEl = document.getElementById('adminConfigStatus');
+      // Auto-save any newly entered settings/password before testing
+      await saveAdminConfig();
+      statusEl.textContent = '⏳ Sending test email...';
+      const res = await fetch('/api/admin/test_email', { method: 'POST' });
+      const data = await res.json();
+      if (data.status === 'success') {
+        statusEl.textContent = `✅ ${data.message}`;
+        playSuccessChime();
+      } else {
+        statusEl.textContent = `❌ ${data.message}`;
+      }
+    }
+
+    async function loadAdminAlerts() {
+      const container = document.getElementById('adminAlertsList');
+      try {
+        const res = await fetch('/api/admin/alerts');
+        const data = await res.json();
+        const alerts = data.alerts || [];
+        if (alerts.length === 0) {
+          container.innerHTML = '<p style="color: var(--text-muted);">No security alerts recorded yet.</p>';
+          return;
+        }
+        container.innerHTML = alerts.map(a => {
+          const badgeColor = a.is_real ? (a.is_known ? 'var(--green)' : 'var(--amber)') : 'var(--red)';
+          const rollStr = a.roll_no ? ` | Roll: ${escapeHtml(a.roll_no)}` : '';
+          return `
+            <div style="display: flex; gap: 12px; padding: 10px; border-radius: 8px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); align-items: center;">
+              <img src="/api/admin/alert_image/${encodeURIComponent(a.face_image)}" style="width: 58px; height: 58px; object-fit: cover; border-radius: 6px; border: 1px solid ${badgeColor};" alt="Alert">
+              <div style="flex: 1; min-width: 0;">
+                <div style="font-size: 12px; font-weight: 700; color: ${badgeColor};">${escapeHtml(a.event_type)} — ${escapeHtml(a.name)}${rollStr}</div>
+                <div style="font-size: 11px; color: var(--text-muted);">${escapeHtml(a.time)} | ${escapeHtml(a.spoof_type)}</div>
+                <div style="font-size: 11px; color: var(--cyan);">${escapeHtml(a.email_status)}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } catch (e) {
+        container.innerHTML = '<p style="color: var(--red);">Error loading alerts.</p>';
+      }
+    }
+
+    async function clearAdminAlerts() {
+      if (!confirm('Clear all saved security alert logs & photos?')) return;
+      await fetch('/api/admin/clear_alerts', { method: 'POST' });
+      loadAdminAlerts();
+    }
+
+    // Automatically trigger permission check on load
+    window.addEventListener('load', () => {
+      loadAdminConfig();
+      // Check if camera permission was already granted previously
+      navigator.permissions?.query({ name: 'camera' }).then(res => {
+        if (res.state === 'granted') {
+          requestCameraAccess();
+        }
+      }).catch(() => {});
+    });
+  </script>
+</body>
+</html>

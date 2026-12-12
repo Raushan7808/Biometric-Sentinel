@@ -1,0 +1,35 @@
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Private biometric data
+faces_db/
+security_alerts/
+*.pkl
+
+# Admin credentials and passwords
+admin_config.json
+.env
+.env.*
+!.env.example
+
+# Private uploads
+uploads/
+temp/
+*.log
+
+# Editor settings
+.vscode/
+.idea/
+
+# System files
+Thumbs.db
+.DS_Store
+

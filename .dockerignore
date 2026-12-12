@@ -1,0 +1,25 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+.venv/
+env/
+.git/
+.gitignore
+.vscode/
+.idea/
+
+# Exclude sensitive credentials & local alert archives from container image
+admin_config.json
+.env
+.env.*
+security_alerts/
+uploads/
+temp/
+*.log
+
+# Exclude Windows batch launchers & desktop-only utilities
+*.bat
+Thumbs.db
+.DS_Store
