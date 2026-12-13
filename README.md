@@ -424,7 +424,7 @@ The original README described 30+ FPS on a standard CPU as a performance claim. 
 B.Tech CSE (Artificial Intelligence & Machine Learning)  
 Manav Rachna International Institute of Research and Studies
 
-- [GitHub](https://github.com/Raushan146)
+- [GitHub]- [GitHub](https://github.com/Raushan7808)
 - [LinkedIn](https://www.linkedin.com/in/raushan-kumar-ray-476740281/)
 
 ## 15. References and Credits
